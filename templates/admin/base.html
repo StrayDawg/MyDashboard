@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'dashboard/admin-theme.css' %}">
+<style>
+    :root {
+        color-scheme: light;
+    }
+</style>
+{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<script>
+    document.documentElement.setAttribute('data-theme', 'light');
+    try {
+        localStorage.setItem('theme', 'light');
+    } catch (e) {
+        // Ignore storage restrictions.
+    }
+</script>
+{% endblock %}

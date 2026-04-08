@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Task Details - Dashboard{% endblock %}
+
+{% block content %}
+<div class="management-header">
+    <h1>{{ page_title }}</h1>
+    <a href="{% url 'task_detail_create' %}" class="btn btn-primary">+ New Task Detail</a>
+</div>
+
+{% if task_details %}
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Task Name</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for detail in task_details %}
+            <tr>
+                <td><strong>{{ detail.task_name }}</strong></td>
+                <td><span class="badge badge-info">{{ detail.task_type.name }}</span></td>
+                <td>{{ detail.description|truncatewords:10 }}</td>
+                <td>
+                    {% if detail.is_active %}
+                    <span class="badge badge-success">Active</span>
+                    {% else %}
+                    <span class="badge badge-inactive">Inactive</span>
+                    {% endif %}
+                </td>
+                <td>{{ detail.created_at|date:"Y-m-d H:i" }}</td>
+                <td>
+                    <a href="{% url 'task_detail_edit' detail.pk %}" class="btn btn-sm btn-secondary">Edit</a>
+                    <form method="post" action="{% url 'task_detail_delete' detail.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this task detail?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <p>No task details found. <a href="{% url 'task_detail_create' %}">Create one now</a>.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Task Dashboard Admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'dashboard/admin-theme.css' %}">
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">Task Dashboard Administration</a>
+</h1>
+{% endblock %}
+
+{% block nav-global %}
+<div class="custom-admin-nav-global">
+    <a href="{% url 'dashboard' %}">Return to Dashboard</a>
+</div>
+{% endblock %}

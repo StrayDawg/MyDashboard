@@ -1,0 +1,12 @@
+{
+  "name": "mydashboard-assets",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Asset bundling for Django dashboard",
+  "scripts": {
+    "bundle:syncfusion": "node scripts/bundle-syncfusion-assets.mjs"
+  },
+  "dependencies": {
+    "@syncfusion/ej2": "^26.2.14"
+  }
+}

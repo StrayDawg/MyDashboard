@@ -1,0 +1,255 @@
+:root {
+    --admin-bg: #f4f6f8;
+    --admin-surface: #ffffff;
+    --admin-text: #1f2a33;
+    --admin-line: #d4dde5;
+    --admin-accent: #0079c1;
+    --admin-accent-deep: #005e95;
+}
+
+body {
+    background: linear-gradient(180deg, #e6edf2, var(--admin-bg) 45%);
+    color: var(--admin-text);
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+#header {
+    background: #1f2a33;
+    border-bottom: 3px solid var(--admin-accent);
+    color: #fff;
+}
+
+#site-name a {
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+#user-tools,
+#user-tools a {
+    color: #d8e7f2;
+}
+
+#user-tools a:hover {
+    color: #ffffff;
+}
+
+div.breadcrumbs {
+    background: linear-gradient(180deg, #0d6ea8, var(--admin-accent));
+    color: #eaf6ff;
+    border: none;
+}
+
+div.breadcrumbs a {
+    color: #ffffff;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: #1f2a33;
+    color: #ffffff;
+}
+
+.module,
+#changelist,
+.submit-row,
+.form-row,
+.inline-group {
+    border-color: var(--admin-line);
+}
+
+#content-main .module,
+#content-related .module {
+    border: 1px solid var(--admin-line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--admin-surface);
+}
+
+a:link,
+a:visited {
+    color: var(--admin-accent-deep);
+}
+
+a:hover {
+    color: var(--admin-accent);
+}
+
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input,
+a.button {
+    background: var(--admin-accent);
+    border: 1px solid var(--admin-accent);
+    color: #fff;
+    border-radius: 6px;
+    padding: 8px 14px;
+}
+
+.button:hover,
+input[type=submit]:hover,
+input[type=button]:hover,
+.submit-row input:hover,
+a.button:hover {
+    background: var(--admin-accent-deep);
+    border-color: var(--admin-accent-deep);
+}
+
+.button.default,
+input[type=submit].default,
+.submit-row input.default {
+    background: #2d6a4f;
+    border-color: #2d6a4f;
+}
+
+.object-tools a:link,
+.object-tools a:visited {
+    background: #1f2a33;
+    border-radius: 6px;
+}
+
+.object-tools a:hover,
+.object-tools a:focus {
+    background: var(--admin-accent);
+}
+
+.custom-admin-nav-global {
+    display: inline-block;
+    margin-left: 1rem;
+}
+
+.custom-admin-nav-global a {
+    color: #d8e7f2;
+    text-decoration: none;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.custom-admin-nav-global a:hover {
+    color: #fff;
+}
+
+/* Admin index app cards */
+#content-main {
+    display: grid;
+    gap: 1rem;
+}
+
+#content-main .app-dashboard,
+#content-main .app-auth {
+    border: 1px solid var(--admin-line);
+    border-radius: 10px;
+    background: var(--admin-surface);
+    box-shadow: 0 2px 8px rgba(16, 24, 30, 0.06);
+    overflow: hidden;
+}
+
+#content-main .app-dashboard .module,
+#content-main .app-auth .module {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#content-main .app-dashboard table,
+#content-main .app-auth table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#content-main .app-dashboard th,
+#content-main .app-dashboard td,
+#content-main .app-auth th,
+#content-main .app-auth td {
+    border-bottom: 1px solid var(--admin-line);
+    padding: 0.65rem 0.8rem;
+}
+
+#content-main .app-dashboard tr:hover td,
+#content-main .app-auth tr:hover td {
+    background: rgba(0, 121, 193, 0.06);
+}
+
+/* Changelist table look */
+#result_list {
+    border: 1px solid var(--admin-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--admin-surface);
+}
+
+#result_list thead th {
+    background: linear-gradient(180deg, #eef3f8, #e4edf5);
+    color: #1f2a33;
+    border-bottom: 1px solid var(--admin-line);
+    font-weight: 700;
+    padding: 0.72rem 0.7rem;
+}
+
+#result_list tbody td,
+#result_list tbody th {
+    border-bottom: 1px solid var(--admin-line);
+    padding: 0.62rem 0.7rem;
+}
+
+#result_list tbody tr:hover td,
+#result_list tbody tr:hover th {
+    background: rgba(0, 121, 193, 0.06);
+}
+
+#changelist-filter {
+    border: 1px solid var(--admin-line);
+    border-radius: 10px;
+    background: var(--admin-surface);
+    overflow: hidden;
+}
+
+#changelist-filter h2 {
+    margin: 0;
+    background: #1f2a33;
+    color: #fff;
+    padding: 0.65rem 0.75rem;
+}
+
+#changelist-filter h3 {
+    margin: 0;
+    padding: 0.6rem 0.75rem 0.2rem;
+}
+
+#changelist-filter ul {
+    margin: 0;
+    padding: 0 0.75rem 0.7rem;
+}
+
+/* Forms inside admin */
+.aligned label {
+    color: #2a3a46;
+    font-weight: 600;
+}
+
+textarea,
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="password"],
+select {
+    border: 1px solid var(--admin-line);
+    border-radius: 6px;
+    padding: 0.42rem 0.5rem;
+}
+
+textarea:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+input[type="password"]:focus,
+select:focus {
+    border-color: var(--admin-accent);
+    box-shadow: 0 0 0 3px rgba(0, 121, 193, 0.15);
+    outline: 0;
+}

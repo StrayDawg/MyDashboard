@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_create %}Create{% else %}Edit{% endif %} Task Type - Dashboard{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>{{ page_title }}</h1>
+
+    <form method="post" class="management-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="{{ form.name.id_for_label }}">Name *</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+            <div class="form-error">{{ form.name.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.description.id_for_label }}">Description</label>
+            {{ form.description }}
+            {% if form.description.errors %}
+            <div class="form-error">{{ form.description.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                {% if is_create %}Create Task Type{% else %}Update Task Type{% endif %}
+            </button>
+            <a href="{% url 'task_type_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

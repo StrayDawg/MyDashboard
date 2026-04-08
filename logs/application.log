@@ -1,0 +1,27 @@
+2026-04-08T09:00:15 [INFO] Application started. Version 1.2.3
+2026-04-08T09:00:45 [INFO] Database connection established. Connection string: Server=SQLSERVER;Database=TaskDb
+2026-04-08T09:01:30 [INFO] ETL job scheduled: Daily customer data import queued in background.
+2026-04-08T09:15:22 [INFO] Customer import: Processing batch 1 of 5 (1000 records)
+2026-04-08T09:16:05 [INFO] Customer import: Processing batch 2 of 5 (1000 records)
+2026-04-08T09:16:48 [WARNING] Customer import: Slow query detected - API response time 3.2 seconds for batch 3
+2026-04-08T09:17:30 [INFO] Customer import: Processing batch 3 of 5 (1000 records)
+2026-04-08T09:18:15 [INFO] Customer import: Processing batch 4 of 5 (1000 records)
+2026-04-08T09:19:00 [INFO] Customer import: Processing batch 5 of 5 (1000 records)
+2026-04-08T09:19:45 [INFO] ETL job completed successfully. 5000 records imported in 19.75 seconds.
+2026-04-08T09:30:10 [INFO] Backup task initiated. Backing up TaskDb database.
+2026-04-08T09:31:52 [INFO] Backup completed. File size: 2.4 GB. Archive path: \\backups\TaskDb_20260408_093010.bak
+2026-04-08T09:45:00 [INFO] Reporting service started. Generating daily reports.
+2026-04-08T10:00:22 [INFO] Daily sales report generated. Records: 1,250 | File: reports/daily_sales_2026-04-08.xlsx
+2026-04-08T10:15:30 [WARNING] High memory usage detected. Current usage: 78% of allocated memory (3.9 GB / 5 GB)
+2026-04-08T10:16:45 [INFO] Memory optimization initiated. Clearing cache and old session records.
+2026-04-08T10:18:10 [INFO] Memory optimization completed. Current usage: 62% of allocated memory.
+2026-04-08T10:30:00 [INFO] Maintenance window scheduled. Starting index rebuild on TaskExecution table.
+2026-04-08T10:35:45 [INFO] Index rebuild completed. TaskExecution table: 12 indexes rebuilt.
+2026-04-08T10:45:15 [INFO] Data integrity check started on all tables.
+2026-04-08T10:52:30 [INFO] Data integrity check completed. No issues detected.
+2026-04-08T11:00:00 [ERROR] DataSync job failed. Connection timeout to replica database after 5 retries.
+2026-04-08T11:01:30 [INFO] DataSync job retry initiated. Attempt 6 of 10.
+2026-04-08T11:02:15 [ERROR] DataSync job failed again. Network unreachable. Will retry in 5 minutes.
+2026-04-08T11:07:20 [INFO] DataSync job retry initiated. Attempt 7 of 10.
+2026-04-08T11:08:45 [INFO] DataSync job resumed successfully. Syncing task-related data.
+2026-04-08T11:09:30 [INFO] DataSync job completed. 342 records synchronized.

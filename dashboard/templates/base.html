@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'dashboard/styles.css' %}" />
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'dashboard' %}" class="logo" aria-label="Task Dashboard Home">
+                <span class="logo-mark"></span>
+                <span class="logo-text">Task Dashboard</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Overview</a></li>
+                <li><a href="{% url 'task_type_list' %}" class="nav-link {% if '/task-types/' in request.path %}active{% endif %}">Task Types</a></li>
+                <li><a href="{% url 'task_detail_list' %}" class="nav-link {% if '/task-details/' in request.path %}active{% endif %}">Task Details</a></li>
+                <li><a href="{% url 'admin:index' %}" class="nav-link {% if '/admin/' in request.path %}active{% endif %}">Admin</a></li>
+            </ul>
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                <span class="nav-user">{{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="nav-link nav-link-cta">Logout</a>
+                {% else %}
+                <a href="{% url 'login' %}" class="nav-link nav-link-cta">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="layout">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Task Execution Dashboard | Django + Syncfusion EJ2</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

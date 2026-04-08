@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Task Types - Dashboard{% endblock %}
+
+{% block content %}
+<div class="management-header">
+    <h1>{{ page_title }}</h1>
+    <a href="{% url 'task_type_create' %}" class="btn btn-primary">+ New Task Type</a>
+</div>
+
+{% if task_types %}
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for type in task_types %}
+            <tr>
+                <td><strong>{{ type.name }}</strong></td>
+                <td>{{ type.description|truncatewords:15 }}</td>
+                <td>{{ type.created_at|date:"Y-m-d H:i" }}</td>
+                <td>
+                    <a href="{% url 'task_type_edit' type.pk %}" class="btn btn-sm btn-secondary">Edit</a>
+                    <form method="post" action="{% url 'task_type_delete' type.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this task type?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <p>No task types found. <a href="{% url 'task_type_create' %}">Create one now</a>.</p>
+</div>
+{% endif %}
+{% endblock %}

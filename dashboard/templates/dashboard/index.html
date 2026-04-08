@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Task Execution Dashboard{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'vendor/syncfusion/material3.css' %}" />
+{% endblock %}
+
+{% block content %}
+        <header class="hero">
+            <h1>Task Execution Dashboard</h1>
+            <p>Live view of scheduler runs from MSSQL and local log files.</p>
+        </header>
+
+        {% if db_error %}
+        <section class="alert">
+            <strong>Database error:</strong> {{ db_error }}
+        </section>
+        {% endif %}
+
+        <section class="cards">
+            <article class="card total">
+                <h2>Total</h2>
+                <p>{{ summary.total }}</p>
+            </article>
+            <article class="card success">
+                <h2>Succeeded</h2>
+                <p>{{ summary.succeeded }}</p>
+            </article>
+            <article class="card failed">
+                <h2>Failed</h2>
+                <p>{{ summary.failed }}</p>
+            </article>
+            <article class="card running">
+                <h2>Running</h2>
+                <p>{{ summary.running }}</p>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Duration Trend</h2>
+            <div id="duration-chart" class="chart-host"></div>
+        </section>
+
+        <section class="panel">
+            <h2>All Events (Task Executions & Log Entries)</h2>
+            <div id="task-grid" class="grid-host"></div>
+        </section>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'vendor/syncfusion/ej2.min.js' %}"></script>
+    <script>
+        const syncfusionKey = '{{ syncfusion_license_key|escapejs }}';
+        if (syncfusionKey && window.ej && ej.base && ej.base.registerLicense) {
+            ej.base.registerLicense(syncfusionKey);
+        }
+
+        const combinedRows = {{ combined_rows_json|safe }};
+        const chartRows = {{ chart_points|safe }};
+
+        function statusTemplate(props) {
+            const status = String(props.status || 'unknown').toLowerCase();
+            const cls = status.includes('fail') || status.includes('error')
+                ? 'chip-failed'
+                : (status.includes('success') || status.includes('ok') || status.includes('succeeded')
+                    ? 'chip-success'
+                    : 'chip-running');
+            return `<span class="status-chip ${cls}">${props.status || 'unknown'}</span>`;
+        }
+
+        function taskDetailTemplate(data) {
+            return `
+                <div class="task-row-detail">
+                    <div><strong>Task Detail:</strong> ${data.task_detail || 'Unlinked'}</div>
+                    <div><strong>Task Type:</strong> ${data.task_type || 'Unknown'}</div>
+                    <div><strong>Source:</strong> ${data.source || 'Unknown'}</div>
+                    <div><strong>Details:</strong> ${data.details || 'No additional details available.'}</div>
+                </div>
+            `;
+        }
+
+        const expandedTaskRows = {};
+
+        const taskGrid = new ej.grids.Grid({
+            dataSource: combinedRows,
+            allowPaging: true,
+            pageSettings: { pageSize: 12 },
+            allowSorting: true,
+            allowFiltering: true,
+            filterSettings: { type: 'Excel' },
+            detailTemplate: taskDetailTemplate,
+            rowDataBound: function(args) {
+                // Add click event to toggle detail row
+                if (args.row) {
+                    args.row.style.cursor = 'pointer';
+                    args.row.addEventListener('click', function(e) {
+                        // Don't toggle if clicking on a button or link
+                        if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A') {
+                            return;
+                        }
+                        const row = e.currentTarget;
+                        const index = taskGrid.getRowIndexByPrimaryKey(args.data.id);
+                        if (index !== -1 && taskGrid.detailRowModule) {
+                            taskGrid.detailRowModule.toggle(index);
+                        }
+                    });
+                }
+            },
+            columns: [
+                { field: 'task_name', headerText: 'Event/Task', width: 200 },
+                { field: 'task_type', headerText: 'Type', width: 120 },
+                { field: 'status', headerText: 'Status', width: 130, template: statusTemplate },
+                { field: 'started_at', headerText: 'Timestamp', width: 180 },
+                { field: 'source', headerText: 'Source', width: 120 },
+                { field: 'duration_seconds', headerText: 'Duration (s)', textAlign: 'Right', width: 130, format: 'N2' }
+            ]
+        });
+        taskGrid.appendTo('#task-grid');
+
+        const chartData = chartRows.map(row => ({
+            label: row.label,
+            duration: Number(row.duration || 0),
+            color: String(row.status || '').includes('fail') || String(row.status || '').includes('error')
+                ? '#d1495b'
+                : '#2d6a4f'
+        }));
+
+        new ej.charts.Chart({
+            primaryXAxis: { valueType: 'Category', labelIntersectAction: 'Rotate45' },
+            primaryYAxis: { title: 'Seconds' },
+            tooltip: { enable: true },
+            series: [{
+                dataSource: chartData,
+                xName: 'label',
+                yName: 'duration',
+                type: 'Column',
+                pointColorMapping: 'color',
+                columnWidth: 0.7,
+                cornerRadius: { topLeft: 4, topRight: 4 }
+            }],
+            legendSettings: { visible: false }
+        }).appendTo('#duration-chart');
+
+        if (!combinedRows.length) {
+            document.querySelector('#task-grid').innerHTML = '<p class="empty-state">No events available.</p>';
+        }
+    </script>
+{% endblock %}
